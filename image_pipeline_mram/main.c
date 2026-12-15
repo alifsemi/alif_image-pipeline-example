@@ -75,9 +75,9 @@ static void joy_sw_callback(uint32_t event) {
         camera_trigger = true;
 }
 
+uint32_t time_0, time_1, time_2, time_3, time_4, time_5, time_6, time_7;
 int main(void) 
 {
-    uint32_t time_0, time_1, time_2, time_3, time_4, time_5;
     bool camera_triggered = false;
 
     int32_t board_init_ret = board_pins_config();
@@ -200,9 +200,10 @@ int main(void)
 
             printf("CPI+ISP: %.3fms,", 
                         (time_1-time_0) * 1000.0f / SystemCoreClock);
-            printf(" AIPL: %.3fms, Total: %.3fms, %.3fHz\r\n", 
-                        (time_3-time_2) * 1000.0f / SystemCoreClock, 
-                        (time_3-time_0) * 1000.0f / SystemCoreClock, 
+            printf(" AIPL: %.3fms, Total: %.3fms, ISP: %.3fus, %.3fHz\r\n", 
+                        (time_3-time_2) * 1000.0f / SystemCoreClock,
+                        (time_3-time_0) * 1000.0f / SystemCoreClock,
+                        (time_7-time_6) * 1000000.0f / SystemCoreClock,
                         SystemCoreClock * 1.0f / (time_0-time_00));
             if(camera_triggered == true) 
             {

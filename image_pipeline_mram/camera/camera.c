@@ -25,7 +25,7 @@
 /* Camera  Driver instance 0 */
 extern ARM_DRIVER_CPI Driver_CPI;
 static ARM_DRIVER_CPI *CAMERAdrv = &Driver_CPI;
-
+extern uint32_t time_6, time_7;
 typedef enum {
     CAM_CB_EVENT_NONE                 = 0,
     CAM_CB_EVENT_CAPTURE_STOPPED      = (1 << 0),       // event 1
@@ -103,6 +103,7 @@ static void camera_callback(uint32_t event) {
     if(event & ARM_CPI_EVENT_CAMERA_CAPTURE_STOPPED)
     {
         g_cam_cb_events |= CAM_CB_EVENT_CAPTURE_STOPPED;
+        time_6  = DWT->CYCCNT;
     }
     // all CPI side of errors
     if(event & (ARM_CPI_EVENT_ERR_HARDWARE | \
@@ -121,6 +122,7 @@ static void camera_callback(uint32_t event) {
     if (event & ARM_ISP_MI_EVENT_MP_FRAME_END_DETECTED)
     {
         g_cam_cb_events |= ISP_MI_FRAME_DUMP_EVENT;
+        time_7  = DWT->CYCCNT;
     }
     // all ISP side of errors
     if (event & (ARM_ISP_EVENT_DATALOSS_DETECTED | \
