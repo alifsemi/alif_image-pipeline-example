@@ -1,9 +1,9 @@
 {
     "targetSet": {
         "alif": {
-            "activeTargetType": "DevKit-E8-HP"
+            "activeTargetType": "AppKit-E8-HP"
         }
     },
     "activeSolution": "../alif.csolution.yml",
-    "activeTarget": "DevKit-E8-HP"
+    "activeTarget": "AppKit-E8-HP"
 }

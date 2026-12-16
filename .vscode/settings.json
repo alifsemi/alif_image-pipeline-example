@@ -8,4 +8,12 @@
     "cortex-debug.variableUseNaturalFormat": false,
     "debug.hideSlowPreLaunchWarning": true,
     "debug.showInStatusBar": "never",
+    "memory-inspector.addressPadding": "32bit",
+    "memory-inspector.groupings.groupsPerRow": "Autofit",
+    "memory-inspector.groupings.MAUsPerGroup": 4,
+    "memory-inspector.scrollingBehavior": "Auto-Append",
+    "clangd.arguments": [
+        "--compile-commands-dir=${workspaceFolder}/out/image_pipeline_mram/AppKit-E8-HP/release"
+    ],
+    "cmake.sourceDirectory": "C:/workspace/AD-1505-image_pipeline/PUBLIC-Image_Pipeline/tmp/AppKit-E8-HP/default",
 }

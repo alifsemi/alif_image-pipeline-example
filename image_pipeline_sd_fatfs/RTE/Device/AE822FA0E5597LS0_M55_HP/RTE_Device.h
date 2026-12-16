@@ -102,14 +102,15 @@
 
 // <o> CPI number of active framebuffers
 // <i> Defines CPI number of active framebuffers
-// <i> Default: 2
-#define RTE_CPI_NUM_ACTIVE_FRAMEBUFFERS                       2
+// <i> Default: 0
+#define RTE_CPI_NUM_ACTIVE_FRAMEBUFFERS                       0
 
 // <o> Enable CPI streaming
 // <0=> Disable
 // <1=> Enable
-// <i> Default: 1
+// <i> Default: 0
 #define RTE_CPI_STREAMING_ENABLE                              0
+
 // <e> MT9M114 [Driver_MT9M114]
 // <o> Enable/Disable MT9M114 camera sensor
 //     <0=> disable
@@ -373,83 +374,6 @@
 // <i> Default: 0
 #define RTE_ISP_IRQ_PRIORITY                    0
 
-// <o> ISP Enable AE Module
-//     <0=> disable
-//     <1=> enable
-// <i> defines if AE Module is enabled or not
-// <i> default: false
-#define RTE_ISP_AE_MODULE 1
-
-// <o> ISP Enable BLS Module
-//     <0=> disable
-//     <1=> enable
-// <i> defines if Black Level Subtraction Module is enabled or not
-// <i> default: false
-#define RTE_ISP_BLS_MODULE 1
-
-// <o> ISP Enable DMSC Module
-//     <0=> disable
-//     <1=> enable
-// <i> defines if Demosaic Module is enabled or not
-// <i> default: false
-#define RTE_ISP_DMSC_MODULE 1
-
-// <o> ISP Enable FLT Module
-//     <0=> disable
-//     <1=> enable
-// <i> defines if Noise/Sharpening-Filter Module is enabled or not
-// <i> default: false
-#define RTE_ISP_FLT_MODULE 1
-
-// <o> ISP Enable CCM Module
-//     <0=> disable
-//     <1=> enable
-// <i> defines if Color Correction Matrix Module is enabled or not
-// <i> default: false
-#define RTE_ISP_CCM_MODULE 1
-
-// <o> ISP Enable CSM Module
-//     <0=> disable
-//     <1=> enable
-// <i> defines if Color Space Conversion Module is enabled or not
-// <i> default: false
-#define RTE_ISP_CSM_MODULE 1
-
-// <o> ISP Enable WB Module
-//     <0=> disable
-//     <1=> enable
-// <i> defines if White Balancing Module is enabled or not
-// <i> default: false
-#define RTE_ISP_WB_MODULE 1
-
-// <o> ISP Enable EXPM Module
-//     <0=> disable
-//     <1=> enable
-// <i> defines if Auto-Exposure Statistics Module is enabled or not
-// <i> default: false
-#define RTE_ISP_EXPM_MODULE 1
-
-// <o> ISP Enable Gamma-out Module
-//     <0=> disable
-//     <1=> enable
-// <i> defines if Gamma-out Module is enabled or not
-// <i> default: false
-#define RTE_ISP_GAMMAOUT_MODULE 1
-
-// <o> ISP Enable WBM Module
-//     <0=> disable
-//     <1=> enable
-// <i> defines if White-Balancing Statistics Module is enabled or not
-// <i> default: false
-#define RTE_ISP_WBM_MODULE 1
-
-// <o> ISP Enable Binning Module
-//     <0=> disable
-//     <1=> enable
-// <i> defines if Binning Module is enabled or not
-// <i> default: false
-#define RTE_ISP_BINNING_MODULE 1
-
 // <o> ISP Binning Enable
 //     <0=> disable
 //     <1=> enable
@@ -466,13 +390,6 @@
 // <i> Vertical binning step size
 // <i> default: 0
 #define RTE_ISP_BINNING_VSTEP 0
-
-// <o> ISP Enable Scaling Module
-//     <0=> disable
-//     <1=> enable
-// <i> defines if scaling Module is enabled or not
-// <i> default: true
-#define RTE_ISP_SCALAR_MODULE 1
 
 // <o> ISP log level
 //    <0=> NONE
@@ -498,12 +415,11 @@
 //    <31=> YUV420P (YUV420 planar)
 //    <32=> YUYV (YUV422 packed)
 //    <37=> YUV400 (Grayscale)
-//    <38=> RGB888 (RGB interleaved)
 //    <39=> RGB888P (RGB planar)
 //    <40=> RAW420SP (RAW420 semi-planar)
 //    <41=> RAW422SP (RAW422 semi-planar)
 // <i> Defines ISP output pixel format for memory dump
-// <i> Default: RGB888
+// <i> Default: YUYV
 #define RTE_ISP_OUTPUT_FORMAT 23
 
 // <o> ISP Scaler Output Width
@@ -514,49 +430,9 @@
 // <i> Height in pixels of the ISP scaler output (after scaling from sensor dimensions).
 #define RTE_ISP_OUTPUT_HEIGHT   480
 
-#include "RTE_Components.h"
-#if defined(RTE_Drivers_CAMERA_SENSOR_OV5675)
-// <o> ISP Sensor Input Width
-// <i> Width in pixels of the sensor input to the ISP pipeline.
-// <i> Default: MT9M114 sensor resolution (1280). Change for different sensors.
-#define RTE_ISP_SENSOR_INPUT_WIDTH  RTE_OV5675_CAMERA_SENSOR_FRAME_WIDTH
-// <o> ISP Sensor Input Height
-// <i> Height in pixels of the sensor input to the ISP pipeline.
-// <i> Default: MT9M114 sensor resolution (720). Change for different sensors.
-#define RTE_ISP_SENSOR_INPUT_HEIGHT RTE_OV5675_CAMERA_SENSOR_FRAME_HEIGHT
-
-#elif defined(RTE_Drivers_CAMERA_SENSOR_MT9M114)
-#define RTE_ISP_SENSOR_INPUT_WIDTH  RTE_MT9M114_CAMERA_SENSOR_FRAME_WIDTH
-#define RTE_ISP_SENSOR_INPUT_HEIGHT RTE_MT9M114_CAMERA_SENSOR_FRAME_HEIGHT
-
-#elif defined(RTE_Drivers_CAMERA_SENSOR_ARX3A0)
-#define RTE_ISP_SENSOR_INPUT_WIDTH  RTE_ARX3A0_CAMERA_SENSOR_FRAME_WIDTH
-#define RTE_ISP_SENSOR_INPUT_HEIGHT RTE_ARX3A0_CAMERA_SENSOR_FRAME_HEIGHT
-
-#else
-#define RTE_ISP_SENSOR_INPUT_WIDTH  RTE_OV5675_CAMERA_SENSOR_FRAME_WIDTH
-#define RTE_ISP_SENSOR_INPUT_HEIGHT RTE_OV5675_CAMERA_SENSOR_FRAME_HEIGHT
-#endif
-
-// <o> ISP Crop Top offset <0-4095>
-// <i> Top offset in pixels for the cropped output window
-#define RTE_ISP_CROP_TOP    0
-
-// <o> ISP Crop Left offset <0-4095>
-// <i> Left offset in pixels for the cropped output window
-#define RTE_ISP_CROP_LEFT   0
-
-// <o> ISP Crop Width <1-4095>
-// <i> Width in pixels of the cropped output window.
-// <i> Default: full sensor input (no crop). Override with smaller value to crop.
-#define RTE_ISP_CROP_WIDTH  RTE_ISP_SENSOR_INPUT_WIDTH
-
-// <o> ISP Crop Height <1-4095>
-// <i> Height in pixels of the cropped output window.
-// <i> Default: full sensor input (no crop). Override with smaller value to crop.
-#define RTE_ISP_CROP_HEIGHT RTE_ISP_SENSOR_INPUT_HEIGHT
 #endif
 // </e> ISP (ISP) [Driver_ISP]
+
 // <e> JPEG (JPEG) [Driver_JPEG]
 // <i> Configuration settings for Driver_JPEG in component ::Drivers:JPEG
 #define RTE_JPEG 1
@@ -566,7 +442,6 @@
 // <i> Defines Interrupt priority for JPEG.
 // <i> Default: 0
 #define RTE_JPEG_IRQ_PRIORITY               0
-
 
 // <o> JPEG Encoding Mode
 //    <0=> 4:2:0(4lum+2chrblocks/MCU)
@@ -585,7 +460,6 @@
 // <i> Default: 64
 #define RTE_JPEG_AXI_BURST_LENGTH           64
 
-
 // <o> JPEG AXI write outstanding number
 // <i> AXI write outstanding number for JPEG.
 // <i> Default: 64
@@ -595,8 +469,16 @@
 // <i> AXI read outstanding number for JPEG.
 // <i> Default: 64
 #define RTE_AXI_READ_OUTSTANDING_NUM        64
+
 #endif
 // </e> JPEG (JPEG) [Driver_JPEG]
+
+// <o> Second camera enable
+//     <0=> Selfie/Standard camera only (instance 0)
+//     <1=> Dual camera (instances 0 and 1)
+// <i> Selects second camera if supported.
+// <i> Default: 0
+#define RTE_SECOND_CAMERA_ENABLE            0
 
 // <e> MIPI_CSI2 (mipi csi2) [Driver_MIPI_CSI2]
 // <i> Configuration settings for Driver_MIPI_CSI2 in component ::Drivers:MIPI_CSI2
@@ -609,6 +491,7 @@
 // <i> Selects which DPHY hardware is used by Driver_MIPI_CSI2.
 // <i> Default: CSI2 RX DPHY
 #define RTE_MIPI_CSI2_DPHY_BACKEND          0
+
 // <o> CSI pixel clock select
 //     <0=>  Select AXI clock source
 //     <1=>  Select PLL clock source
@@ -826,7 +709,6 @@
 // <i> Default: 20
 #define RTE_ARX3A0_CAMERA_SENSOR_CSI_CLK_SCR_DIV         20
 
-
 // <o> RTE_ARX3A0_CAMERA_SENSOR_I2C_INSTANCE
 // <i> Defines camera sensor ARX3A0 i2c instance
 //     <0=>   I2C0
@@ -836,6 +718,21 @@
 //     <4=>   I2C OVER I3C
 // <i> Default: 1
 #define RTE_ARX3A0_CAMERA_SENSOR_I2C_INSTANCE            1
+
+// <o> Camera sensor instance
+//     <0=> instance 0
+//     <1=> instance 1
+// <i> Default: 0
+#define RTE_ARX3A0_CAMERA_SENSOR_INSTANCE                0
+
+// <o> Select ARX3A0 MIPI DPHY port
+//     <0=> DPHY_PORT_CSI2_NATIVE
+//     <1=> DPHY_PORT_DSI_AS_RX
+// <i> Physical MIPI DPHY this sensor uses.
+// <i> DPHY_PORT_CSI2_NATIVE: CSI2 RX DPHY
+// <i> DPHY_PORT_DSI_AS_RX:   DSI DPHY in RX mode
+// <i> Default: DPHY_PORT_CSI2_NATIVE
+#define RTE_ARX3A0_CAMERA_SENSOR_DPHY_PORT               0
 
 #endif
 // </e> ARX3A0 [Driver_ARX3A0]
@@ -895,7 +792,6 @@
 // <i> Default: 20
 #define RTE_AR0144_CAMERA_SENSOR_CSI_CLK_SCR_DIV         20
 
-
 // <o> RTE_AR0144_CAMERA_SENSOR_I2C_INSTANCE
 // <i> Defines camera sensor AR0144 i2c instance
 //     <0=>   I2C0
@@ -905,6 +801,21 @@
 //     <4=>   I2C OVER I3C
 // <i> Default: 1
 #define RTE_AR0144_CAMERA_SENSOR_I2C_INSTANCE            1
+
+// <o> Camera sensor instance
+//     <0=> instance 0
+//     <1=> instance 1
+// <i> Default: 0
+#define RTE_AR0144_CAMERA_SENSOR_INSTANCE                0
+
+// <o> Select AR0144 MIPI DPHY port
+//     <0=> DPHY_PORT_CSI2_NATIVE
+//     <1=> DPHY_PORT_DSI_AS_RX
+// <i> Physical MIPI DPHY this sensor uses.
+// <i> DPHY_PORT_CSI2_NATIVE: CSI2 RX DPHY
+// <i> DPHY_PORT_DSI_AS_RX:   DSI DPHY in RX mode
+// <i> Default: DPHY_PORT_CSI2_NATIVE
+#define RTE_AR0144_CAMERA_SENSOR_DPHY_PORT               0
 
 #endif
 // </e> AR0114 [Driver_AR0114]
@@ -963,7 +874,6 @@
 // <i> Default: 16
 #define RTE_AR0145_CAMERA_SENSOR_CSI_CLK_SCR_DIV         16
 
-
 // <o> RTE_AR0145_CAMERA_SENSOR_I2C_INSTANCE
 // <i> Defines camera sensor AR0145 i2c instance
 //     <0=>   I2C0
@@ -973,6 +883,21 @@
 //     <4=>   I2C OVER I3C
 // <i> Default: 1
 #define RTE_AR0145_CAMERA_SENSOR_I2C_INSTANCE            1
+
+// <o> Camera sensor instance
+//     <0=> instance 0
+//     <1=> instance 1
+// <i> Default: 0
+#define RTE_AR0145_CAMERA_SENSOR_INSTANCE                0
+
+// <o> Select AR0145 MIPI DPHY port
+//     <0=> DPHY_PORT_CSI2_NATIVE
+//     <1=> DPHY_PORT_DSI_AS_RX
+// <i> Physical MIPI DPHY this sensor uses.
+// <i> DPHY_PORT_CSI2_NATIVE: CSI2 RX DPHY
+// <i> DPHY_PORT_DSI_AS_RX:   DSI DPHY in RX mode
+// <i> Default: DPHY_PORT_CSI2_NATIVE
+#define RTE_AR0145_CAMERA_SENSOR_DPHY_PORT               0
 
 #endif
 // </e> AR0145 [Driver_AR0145]
@@ -1032,7 +957,6 @@
 // <i> Default: 15
 #define RTE_AR0246_CAMERA_SENSOR_CSI_CLK_SCR_DIV         15
 
-
 // <o> RTE_AR0246_CAMERA_SENSOR_I2C_INSTANCE
 // <i> Defines camera sensor AR0246 i2c instance
 //     <0=>   I2C0
@@ -1042,6 +966,21 @@
 //     <4=>   I2C OVER I3C
 // <i> Default: 1
 #define RTE_AR0246_CAMERA_SENSOR_I2C_INSTANCE            1
+
+// <o> Camera sensor instance
+//     <0=> instance 0
+//     <1=> instance 1
+// <i> Default: 0
+#define RTE_AR0246_CAMERA_SENSOR_INSTANCE                0
+
+// <o> Select AR0246 MIPI DPHY port
+//     <0=> DPHY_PORT_CSI2_NATIVE
+//     <1=> DPHY_PORT_DSI_AS_RX
+// <i> Physical MIPI DPHY this sensor uses.
+// <i> DPHY_PORT_CSI2_NATIVE: CSI2 RX DPHY
+// <i> DPHY_PORT_DSI_AS_RX:   DSI DPHY in RX mode
+// <i> Default: DPHY_PORT_CSI2_NATIVE
+#define RTE_AR0246_CAMERA_SENSOR_DPHY_PORT               0
 
 #endif
 // </e> AR0246 [Driver_AR0246]
@@ -1072,6 +1011,27 @@
 // <i> Default: 1
 #define RTE_MT9M114_CAMERA_SENSOR_MIPI_IMAGE_CONFIG            1
 
+// <i> MT9M114 MIPI frame width and height(derived from IMAGE_CONFIG)
+// <i> defines MT9M114 MIPI frame  width & height
+// <i> default: 1280x720
+#if (RTE_MT9M114_CAMERA_SENSOR_MIPI_IMAGE_CONFIG == 0)
+#define RTE_MT9M114_CAMERA_SENSOR_MIPI_FRAME_WIDTH              1288
+#define RTE_MT9M114_CAMERA_SENSOR_MIPI_FRAME_HEIGHT            728
+#elif (RTE_MT9M114_CAMERA_SENSOR_MIPI_IMAGE_CONFIG == 1) || \
+      (RTE_MT9M114_CAMERA_SENSOR_MIPI_IMAGE_CONFIG == 2)
+#define RTE_MT9M114_CAMERA_SENSOR_MIPI_FRAME_WIDTH              1280
+#define RTE_MT9M114_CAMERA_SENSOR_MIPI_FRAME_HEIGHT             720
+#elif (RTE_MT9M114_CAMERA_SENSOR_MIPI_IMAGE_CONFIG == 3)
+#define RTE_MT9M114_CAMERA_SENSOR_MIPI_FRAME_WIDTH              640
+#define RTE_MT9M114_CAMERA_SENSOR_MIPI_FRAME_HEIGHT             480
+#elif (RTE_MT9M114_CAMERA_SENSOR_MIPI_IMAGE_CONFIG == 4)
+#define RTE_MT9M114_CAMERA_SENSOR_MIPI_FRAME_WIDTH              320
+#define RTE_MT9M114_CAMERA_SENSOR_MIPI_FRAME_HEIGHT             240
+#elif (RTE_MT9M114_CAMERA_SENSOR_MIPI_IMAGE_CONFIG == 5)
+#define RTE_MT9M114_CAMERA_SENSOR_MIPI_FRAME_WIDTH              320
+#define RTE_MT9M114_CAMERA_SENSOR_MIPI_FRAME_HEIGHT             320
+#endif
+
 // <o> select MT9M114 MIPI number of lanes in DPHY
 // <i> defines select MT9M114 MIPI number of lanes in DPHY.
 // <i> default: 1 one lane
@@ -1097,7 +1057,6 @@
 // <i> Default: 20
 #define RTE_MT9M114_CAMERA_SENSOR_MIPI_CSI_CLK_SCR_DIV         20
 
-
 // <o> RTE_MT9M114_CAMERA_SENSOR_MIPI_I2C_INSTANCE
 // <i> Defines camera sensor MT9M114 MIPI i2c instance
 //     <0=>   I2C0
@@ -1107,6 +1066,22 @@
 //     <4=>   I2C OVER I3C
 // <i> Default: 1
 #define RTE_MT9M114_CAMERA_SENSOR_MIPI_I2C_INSTANCE            1
+
+// <o> Camera sensor instance
+//     <0=> instance 0
+//     <1=> instance 1
+// <i> Default: 0
+#define RTE_MT9M114_CAMERA_SENSOR_INSTANCE                     0
+
+// <o> Select MT9M114 MIPI DPHY port
+//     <0=> DPHY_PORT_CSI2_NATIVE
+//     <1=> DPHY_PORT_DSI_AS_RX
+// <i> Physical MIPI DPHY this sensor uses.
+// <i> DPHY_PORT_CSI2_NATIVE: CSI2 RX DPHY
+// <i> DPHY_PORT_DSI_AS_RX:   DSI DPHY in RX mode
+// <i> Default: DPHY_PORT_CSI2_NATIVE
+#define RTE_MT9M114_CAMERA_SENSOR_DPHY_PORT                    0
+
 // <o> MT9M114 sensor frame width for ISP / CSI2 pipeline
 // <i> Width in pixels of the MT9M114 MIPI sensor frame
 #define RTE_MT9M114_CAMERA_SENSOR_FRAME_WIDTH  1280
@@ -1194,7 +1169,6 @@
 #define RTE_HM0360_CAMERA_SENSOR_FRAME_WIDTH  320
 #endif
 
-
 // <o> RTE_HM0360_CAMERA_SENSOR_I2C_INSTANCE
 // <i> Defines camera sensor HM0360 i2c instance
 //     <0=>   I2C0
@@ -1204,6 +1178,21 @@
 //     <4=>   I2C OVER I3C
 // <i> Default: 1
 #define RTE_HM0360_CAMERA_SENSOR_I2C_INSTANCE     1
+
+// <o> Camera sensor instance
+//     <0=> instance 0
+//     <1=> instance 1
+// <i> Default: 0
+#define RTE_HM0360_CAMERA_SENSOR_INSTANCE         0
+
+// <o> Select HM0360 MIPI DPHY port
+//     <0=> DPHY_PORT_CSI2_NATIVE
+//     <1=> DPHY_PORT_DSI_AS_RX
+// <i> Physical MIPI DPHY this sensor uses.
+// <i> DPHY_PORT_CSI2_NATIVE: CSI2 RX DPHY
+// <i> DPHY_PORT_DSI_AS_RX:   DSI DPHY in RX mode
+// <i> Default: 0
+#define RTE_HM0360_CAMERA_SENSOR_DPHY_PORT        0
 
 #endif
 // </e> HM0360_MIPI [Driver_HM0360_MIPI]
@@ -1258,7 +1247,6 @@
 // <i> default: 640
 #define RTE_OV5647_CAMERA_SENSOR_FRAME_WIDTH             640
 
-
 // <o RTE_OV5647_CAMERA_SENSOR_I2C_INSTANCE> Select camera sensor OV5647 i2c instance
 // <i> Defines camera sensor OV5647 i2c instance
 //     <0=>   I2C0
@@ -1268,6 +1256,21 @@
 //     <I3C=> I2C OVER I3C
 // <i> Default: 1
 #define RTE_OV5647_CAMERA_SENSOR_I2C_INSTANCE            1
+
+// <o> Camera sensor instance
+//     <0=> instance 0
+//     <1=> instance 1
+// <i> Default: 0
+#define RTE_OV5647_CAMERA_SENSOR_INSTANCE                0
+
+// <o> Select OV5647 MIPI DPHY port
+//     <0=> DPHY_PORT_CSI2_NATIVE
+//     <1=> DPHY_PORT_DSI_AS_RX
+// <i> Physical MIPI DPHY this sensor uses.
+// <i> DPHY_PORT_CSI2_NATIVE: CSI2 RX DPHY
+// <i> DPHY_PORT_DSI_AS_RX:   DSI DPHY in RX mode
+// <i> Default: DPHY_PORT_CSI2_NATIVE
+#define RTE_OV5647_CAMERA_SENSOR_DPHY_PORT               0
 
 #endif
 // </e> OV5647_MIPI [Driver_OV5647_MIPI]
@@ -1304,9 +1307,9 @@
 
 // <o> select OV5675 override CPI color mode
 // <i> defines select OV5675 override CPI color mode.
-// <i> default: 1
-#define RTE_OV5675_CAMERA_SENSOR_OVERRIDE_CPI_COLOR_MODE 1
-
+// <i> default: 0
+#define RTE_OV5675_CAMERA_SENSOR_OVERRIDE_CPI_COLOR_MODE 0
+ 
 // <o> select OV5675 CPI color mode
 // <i> defines select OV5675 CPI color mode.
 // <i> default: 2  (IPI-16 RAW 8)
@@ -1344,7 +1347,6 @@
 #define RTE_OV5675_CAMERA_SENSOR_FRAME_WIDTH             640
 #else
 #define RTE_OV5675_CAMERA_SENSOR_FRAME_WIDTH             1296
-
 #endif
 
 // <o RTE_OV5675_CAMERA_SENSOR_I2C_INSTANCE> Select camera sensor OV5675 i2c instance
@@ -1356,6 +1358,22 @@
 //     <I3C=> I2C OVER I3C
 // <i> Default: 1
 #define RTE_OV5675_CAMERA_SENSOR_I2C_INSTANCE            1
+
+// <o> Camera sensor instance
+//     <0=> instance 0
+//     <1=> instance 1
+// <i> Default: 0
+#define RTE_OV5675_CAMERA_SENSOR_INSTANCE                0
+
+// <o> Select OV5675 MIPI DPHY port
+//     <0=> DPHY_PORT_CSI2_NATIVE
+//     <1=> DPHY_PORT_DSI_AS_RX
+// <i> Physical MIPI DPHY this sensor uses.
+// <i> DPHY_PORT_CSI2_NATIVE: CSI2 RX DPHY
+// <i> DPHY_PORT_DSI_AS_RX:   DSI DPHY in RX mode
+// <i> Default: DPHY_PORT_CSI2_NATIVE
+#define RTE_OV5675_CAMERA_SENSOR_DPHY_PORT               0
+
 // <o> Select camera sensor OV5675 CSI clock source division [Divisor] <2-511>
 // <i> Defines camera sensor OV5675 CSI clock source division
 // <i> Default: 20
@@ -1458,7 +1476,6 @@
 // <i> Defines Virtual Channel ID
 // <i> Default: 0
 #define RTE_ILI9806E_PANEL_DSI_VC_ID        0
-
 
 // <e> MIPI_DSI (ILI9806E_PANEL_E43RB_FW405 | ILI9806E_PANEL_E43GB_MW405) [Driver_ILI9806E_PANEL]
 #if (RTE_ILI9806E_PANEL_E43RB_FW405_EN || RTE_ILI9806E_PANEL_E43GB_MW405_EN)
@@ -1575,7 +1592,6 @@
 // <i> Defines Virtual Channel ID
 // <i> Default: 0
 #define RTE_ILI9488_PANEL_DSI_VC_ID        0
-
 
 // <o> Panel hsync time in pixels
 // <i> Defines ILI9488 LCD panel hsync time in pixels.
@@ -1857,12 +1873,20 @@
 // <i> Default: DISABLE
 #define RTE_I3C_SLAVE_ADAPTIVE_MODE_ENABLE 0
 
+// <o> I3C Slave Hot-Join Enable
+//    <0=> DISABLE
+//    <1=> ENABLE
+// <i> Controls whether the I3C slave issues a Hot-Join request.
+// <i> Hot-Join lets a slave attach to a bus that is already running
+// <i> and obtain a dynamic address from the controller.
+// <i> Default: DISABLE
+#define RTE_I3C_SLAVE_HOT_JOIN_ENABLE      0
+
 #endif
 // </e> I3C (Improved Inter-Integrated Circuit) [Driver_I3C]
 
 // <e> LPI3C (Low Power Improved Inter-Integrated Circuit) [Driver_LPI3C]
 // <i> Configuration settings for Driver_LPI3C in component ::Drivers:LPI3C
-#if defined(RTSS_HE)
 #define RTE_LPI3C 1
 
 #if RTE_LPI3C
@@ -1872,6 +1896,7 @@
 // <i> Default: 0
 #define RTE_LPI3C_IRQ_PRI    0
 
+#if defined(RTSS_HE)
 // <o> LPI3C DMA ENABLE
 //    <0=> DISABLE
 //    <1=> ENABLE
@@ -1886,12 +1911,23 @@
 // <i> Default: 0
 #define RTE_LPI3C_DMA_IRQ_PRI 0
 #endif
+#endif
+
 // <o> LPI3C blocking mode enable
 //    <0=> DISABLE
 //    <1=> ENABLE
 // <i> Defines Blocking mode support for LPI3C
 // <i> Default: DISABLE
 #define RTE_LPI3C_BLOCKING_MODE_ENABLE       0
+
+// <o> LPI3C Slave Hot-Join Enable
+//    <0=> DISABLE
+//    <1=> ENABLE
+// <i> Controls whether the LPI3C slave issues a Hot-Join request.
+// <i> Hot-Join lets a slave attach to a bus that is already running
+// <i> and obtain a dynamic address from the controller.
+// <i> Default: DISABLE
+#define RTE_LPI3C_SLAVE_HOT_JOIN_ENABLE      0
 
 // <o> LPI3C Slave I2C/I3C Adaptive mode Enable
 //    <0=> DISABLE
@@ -1901,7 +1937,6 @@
 // <i> Default: DISABLE
 #define RTE_LPI3C_SLAVE_ADAPTIVE_MODE_ENABLE 0
 
-#endif
 #endif
 // </e> LPI3C (Low Power Improved Inter-Integrated Circuit) [Driver_LPI3C]
 // </h>
@@ -1925,7 +1960,6 @@
 // <i> If disabled, then Normal-GPIO interrupt will be enabled
 // <i> Default: DISABLE
 #define RTE_ICM42670_IBI_ENABLE 0
-
 
 #endif
 //</e> ICM42670 (Initial Measurement Unit) [Driver_ICM42670]
@@ -2461,7 +2495,6 @@
 
 // <e> LPSPI (Low Power Serial Peripheral Interface) [Driver_LPSPI]
 // <i> Configuration settings for Driver_LPSPI in component ::Drivers:SPI
-#if defined(RTSS_HE)
 
 #define RTE_LPSPI 1
 
@@ -2587,8 +2620,8 @@
 //    <0=> DMA2
 //    <1=> DMA0
 // <i> Defines Select DMA0 for LPSPI. By default DMA2 will be considered
-// <i> Default: DMA2
-#define RTE_LPSPI_SELECT_DMA0 0
+// <i> Default: DMA0
+#define RTE_LPSPI_SELECT_DMA0 1
 #if RTE_LPSPI_SELECT_DMA0
 
 // <o> LPSPI DMA0 Group Selection
@@ -2612,7 +2645,6 @@
 // <i> Default: DISABLE
 #define RTE_LPSPI_BLOCKING_MODE_ENABLE 0
 #endif  // RTE_LPSPI
-#endif  // RTSS_HE
 
 // </e> LPSPI (Low Power Serial Peripheral Interface) [Driver_LPSPI]
 // </h> SPI (Serial Peripheral Interface)
@@ -3317,7 +3349,6 @@
 
 // <e> LPI2S (Low Power Integrated Interchip Sound) [Driver_SAILP]
 // <i> Configuration settings for Driver_SAILP in component ::Drivers:SAI
-#if defined(RTSS_HE)
 
 #define RTE_LPI2S 1
 
@@ -3400,8 +3431,8 @@
 //    <0=> DMA2
 //    <1=> DMA0
 // <i> Defines Select DMA0 for LPI2S. By default DMA2 will be considered
-// <i> Default: DMA2
-#define RTE_LPI2S_SELECT_DMA0 0
+// <i> Default: DMA0
+#define RTE_LPI2S_SELECT_DMA0 1
 #endif
 
 // <o> LPI2S DMA IRQ priority <0-255>
@@ -3417,7 +3448,6 @@
 #define RTE_LPI2S_BLOCKING_MODE_ENABLE 0
 
 #endif  // RTE_LPI2S
-#endif  // defined(RTSS_HE)
 
 // </e> LPI2S (Low Power Integrated Interchip Sound) [Driver_SAILP]
 // </h> I2S (Integrated Interchip Sound)
@@ -3980,9 +4010,8 @@
 
 // <e> LPUART (Low-Power Universal asynchronous receiver transmitter) [Driver_USARTLP]
 // <i> Configuration settings for Driver_USARTLP in component ::Drivers:USART
-#if defined(RTSS_HE)
+
 #define RTE_LPUART 1
-#endif
 
 #if RTE_LPUART
 
@@ -8281,6 +8310,29 @@
 // <i> Default: ENABLE
 #define RTE_ADC120_COMPARATOR_BIAS     2
 
+// <o> ADC120 DMA ENABLE
+//    <0=> DISABLE
+//    <1=> ENABLE
+// <i> Defines DMA feature for ADC120 (StartN buffered mode)
+// <i> Default: DISABLE
+#define RTE_ADC120_DMA_ENABLE          0
+
+// <o> ADC120 DMA Selection
+//    <0=> DMA2 (M55-HE)
+//    <1=> DMA0
+// <i> Default: DMA0
+#define RTE_ADC120_SELECT_DMA0         1
+
+// <o> ADC120 DMA IRQ priority <0-255>
+// <i> Defines ADC120 DMA interrupt priority
+// <i> Default: 0
+#define RTE_ADC120_DMA_IRQ_PRI         0
+
+// <o> ADC120 DMA mcode buffer size (bytes) <256-16384:64>
+// <i> Larger buffer -> fewer DMA interrupts at high sample rates.
+// <i> Default: 256
+#define RTE_ADC120_DMA_MCODE_SIZE      256
+
 #endif
 // </e> ADC120 (Analog to Digital Converter 0) [Driver_ADC120]
 
@@ -8382,6 +8434,29 @@
 // <i> Defines: "11":5MS/s; "10""2.5MS/s; "01":1MS/s;"00":0.5MS/s
 // <i> Default: ENABLE
 #define RTE_ADC121_COMPARATOR_BIAS     2
+
+// <o> ADC121 DMA ENABLE
+//    <0=> DISABLE
+//    <1=> ENABLE
+// <i> Defines DMA feature for ADC121 (StartN buffered mode)
+// <i> Default: DISABLE
+#define RTE_ADC121_DMA_ENABLE          0
+
+// <o> ADC121 DMA Selection
+//    <0=> DMA2 (M55-HE)
+//    <1=> DMA0
+// <i> Default: DMA0
+#define RTE_ADC121_SELECT_DMA0         1
+
+// <o> ADC121 DMA IRQ priority <0-255>
+// <i> Defines ADC121 DMA interrupt priority
+// <i> Default: 0
+#define RTE_ADC121_DMA_IRQ_PRI         0
+
+// <o> ADC121 DMA mcode buffer size (bytes) <256-16384:64>
+// <i> Larger buffer -> fewer DMA interrupts at high sample rates.
+// <i> Default: 256
+#define RTE_ADC121_DMA_MCODE_SIZE      256
 
 #endif
 // </e> ADC121 (Analog to Digital Converter 1) [Driver_ADC121]
@@ -8485,6 +8560,29 @@
 // <i> Default: ENABLE
 #define RTE_ADC122_COMPARATOR_BIAS     2
 
+// <o> ADC122 DMA ENABLE
+//    <0=> DISABLE
+//    <1=> ENABLE
+// <i> Defines DMA feature for ADC122 (StartN buffered mode)
+// <i> Default: DISABLE
+#define RTE_ADC122_DMA_ENABLE          0
+
+// <o> ADC122 DMA Selection
+//    <0=> DMA2 (M55-HE)
+//    <1=> DMA0
+// <i> Default: DMA0
+#define RTE_ADC122_SELECT_DMA0         1
+
+// <o> ADC122 DMA IRQ priority <0-255>
+// <i> Defines ADC122 DMA interrupt priority
+// <i> Default: 0
+#define RTE_ADC122_DMA_IRQ_PRI         0
+
+// <o> ADC122 DMA mcode buffer size (bytes) <256-16384:64>
+// <i> Larger buffer -> fewer DMA interrupts at high sample rates.
+// <i> Default: 256
+#define RTE_ADC122_DMA_MCODE_SIZE      256
+
 #endif
 // </e> ADC122 (Analog to Digital Converter 2) [Driver_ADC122]
 
@@ -8578,6 +8676,29 @@
 // <i> Defines Bias control
 // <i> Default: 3
 #define RTE_ADC24_BIAS                (3)
+
+// <o> ADC24 DMA ENABLE
+//    <0=> DISABLE
+//    <1=> ENABLE
+// <i> Defines DMA feature for ADC24 (StartN buffered mode)
+// <i> Default: DISABLE
+#define RTE_ADC24_DMA_ENABLE          0
+
+// <o> ADC24 DMA Selection
+//    <0=> DMA2 (M55-HE)
+//    <1=> DMA0
+// <i> Default: DMA0
+#define RTE_ADC24_SELECT_DMA0         1
+
+// <o> ADC24 DMA IRQ priority <0-255>
+// <i> Defines ADC24 DMA interrupt priority
+// <i> Default: 0
+#define RTE_ADC24_DMA_IRQ_PRI         0
+
+// <o> ADC24 DMA mcode buffer size (bytes) <256-16384:64>
+// <i> Larger buffer -> fewer DMA interrupts at high sample rates.
+// <i> Default: 256
+#define RTE_ADC24_DMA_MCODE_SIZE      256
 
 #endif
 // </e> ADC24 (Analog to Digital Converter 0) [Driver_ADC24]
@@ -9119,6 +9240,35 @@
 // <i> Default: 0
 #define RTE_I2C0_RX_FIFO_THRESHOLD 0
 
+// <o> I2C0 SCL Stuck at Low Timeout <0x00000000-0xFFFFFFFF>
+// <i> Defines SCL stuck-at-low timeout (in ic_clk cycles).
+// <i> Default: 10ms (Considered the input clock as 100MHz)
+#define RTE_I2C0_SCL_STUCK_LOW_TIMEOUT 1000000
+
+// <o> I2C0 SDA Stuck at Low Timeout <0x00000000-0xFFFFFFFF>
+// <i> Defines SDA stuck-at-low timeout (in ic_clk cycles).
+// <i> Default: 10ms (Considered the input clock as 100MHz)
+#define RTE_I2C0_SDA_STUCK_LOW_TIMEOUT 1000000
+
+// <o> I2C0 FS Spike Length (ns) <1-50>
+// <i> Defines the FS spike suppression length for I2C0 (in nanoseconds).
+// <i> Used for Standard, Fast and Fast-mode Plus
+// <i> Default: 50
+#define RTE_I2C0_FS_SPIKE_LENGTH_NS 50
+
+// <o> I2C0 HS Spike Length (ns) <1-10>
+// <i> Defines the HS spike suppression length for I2C0 (in nanoseconds).
+// <i> Used for High-speed mode
+// <i> Default: 10
+#define RTE_I2C0_HS_SPIKE_LENGTH_NS 10
+
+// <o> I2C0 blocking mode enable
+//    <0=> DISABLE
+//    <1=> ENABLE
+// <i> Defines Blocking mode support for I2C0
+// <i> Default: DISABLE
+#define RTE_I2C0_BLOCKING_MODE_ENABLE 0
+
 // <o> I2C0 DMA ENABLE
 //    <0=> DISABLE
 //    <1=> ENABLE
@@ -9131,6 +9281,12 @@
 // <i> Defines I2C0 DMA Interrupt priority
 // <i> Default: 0
 #define RTE_I2C0_DMA_IRQ_PRI 0
+
+// <o> I2C0 DMA scratch buffer size (entries) <32-256:8>
+// <i> Per-instance 16-bit DMA scratch buffer; sized in DATA_CMD entries.
+// <i> Caps the per-chunk DMA transfer (max 256).
+// <i> Default: 256
+#define RTE_I2C0_DMA_SCRATCH_SIZE 256
 #endif
 
 #endif
@@ -9156,6 +9312,35 @@
 // <i> Default: 0
 #define RTE_I2C1_RX_FIFO_THRESHOLD 0
 
+// <o> I2C1 SCL Stuck at Low Timeout <0x00000000-0xFFFFFFFF>
+// <i> Defines SCL stuck-at-low timeout (in ic_clk cycles).
+// <i> Default: 10ms (Considered the input clock as 100MHz)
+#define RTE_I2C1_SCL_STUCK_LOW_TIMEOUT 1000000
+
+// <o> I2C1 SDA Stuck at Low Timeout <0x00000000-0xFFFFFFFF>
+// <i> Defines SDA stuck-at-low timeout (in ic_clk cycles).
+// <i> Default: 10ms (Considered the input clock as 100MHz)
+#define RTE_I2C1_SDA_STUCK_LOW_TIMEOUT 1000000
+
+// <o> I2C1 FS Spike Length (ns) <1-50>
+// <i> Defines the FS spike suppression length for I2C1 (in nanoseconds).
+// <i> Used for Standard, Fast and Fast-mode Plus
+// <i> Default: 50
+#define RTE_I2C1_FS_SPIKE_LENGTH_NS 50
+
+// <o> I2C1 HS Spike Length (ns) <1-10>
+// <i> Defines the HS spike suppression length for I2C1 (in nanoseconds).
+// <i> Used for High-speed mode
+// <i> Default: 10
+#define RTE_I2C1_HS_SPIKE_LENGTH_NS 10
+
+// <o> I2C1 blocking mode enable
+//    <0=> DISABLE
+//    <1=> ENABLE
+// <i> Defines Blocking mode support for I2C1
+// <i> Default: DISABLE
+#define RTE_I2C1_BLOCKING_MODE_ENABLE 0
+
 // <o> I2C1 DMA ENABLE
 //    <0=> DISABLE
 //    <1=> ENABLE
@@ -9168,6 +9353,12 @@
 // <i> Defines I2C1 DMA Interrupt priority
 // <i> Default: 0
 #define RTE_I2C1_DMA_IRQ_PRI 0
+
+// <o> I2C1 DMA scratch buffer size (entries) <32-256:8>
+// <i> Per-instance 16-bit DMA scratch buffer; sized in DATA_CMD entries.
+// <i> Caps the per-chunk DMA transfer (max 256).
+// <i> Default: 256
+#define RTE_I2C1_DMA_SCRATCH_SIZE 256
 #endif
 
 #endif
@@ -9193,6 +9384,35 @@
 // <i> Default: 0
 #define RTE_I2C2_RX_FIFO_THRESHOLD 0
 
+// <o> I2C2 SCL Stuck at Low Timeout <0x00000000-0xFFFFFFFF>
+// <i> Defines SCL stuck-at-low timeout (in ic_clk cycles).
+// <i> Default: 10ms (Considered the input clock as 100MHz)
+#define RTE_I2C2_SCL_STUCK_LOW_TIMEOUT 1000000
+
+// <o> I2C2 SDA Stuck at Low Timeout <0x00000000-0xFFFFFFFF>
+// <i> Defines SDA stuck-at-low timeout (in ic_clk cycles).
+// <i> Default: 10ms (Considered the input clock as 100MHz)
+#define RTE_I2C2_SDA_STUCK_LOW_TIMEOUT 1000000
+
+// <o> I2C2 FS Spike Length (ns) <1-50>
+// <i> Defines the FS spike suppression length for I2C2 (in nanoseconds).
+// <i> Used for Standard, Fast and Fast-mode Plus
+// <i> Default: 50
+#define RTE_I2C2_FS_SPIKE_LENGTH_NS 50
+
+// <o> I2C2 HS Spike Length (ns) <1-10>
+// <i> Defines the HS spike suppression length for I2C2 (in nanoseconds).
+// <i> Used for High-speed mode
+// <i> Default: 10
+#define RTE_I2C2_HS_SPIKE_LENGTH_NS 10
+
+// <o> I2C2 blocking mode enable
+//    <0=> DISABLE
+//    <1=> ENABLE
+// <i> Defines Blocking mode support for I2C2
+// <i> Default: DISABLE
+#define RTE_I2C2_BLOCKING_MODE_ENABLE 0
+
 // <o> I2C2 DMA ENABLE
 //    <0=> DISABLE
 //    <1=> ENABLE
@@ -9205,6 +9425,12 @@
 // <i> Defines I2C2 DMA Interrupt priority
 // <i> Default: 0
 #define RTE_I2C2_DMA_IRQ_PRI 0
+
+// <o> I2C2 DMA scratch buffer size (entries) <32-256:8>
+// <i> Per-instance 16-bit DMA scratch buffer; sized in DATA_CMD entries.
+// <i> Caps the per-chunk DMA transfer (max 256).
+// <i> Default: 256
+#define RTE_I2C2_DMA_SCRATCH_SIZE 256
 #endif
 
 #endif
@@ -9231,6 +9457,35 @@
 // <i> Default: 0
 #define RTE_I2C3_RX_FIFO_THRESHOLD 0
 
+// <o> I2C3 SCL Stuck at Low Timeout <0x00000000-0xFFFFFFFF>
+// <i> Defines SCL stuck-at-low timeout (in ic_clk cycles).
+// <i> Default: 10ms (Considered the input clock as 100MHz)
+#define RTE_I2C3_SCL_STUCK_LOW_TIMEOUT 1000000
+
+// <o> I2C3 SDA Stuck at Low Timeout <0x00000000-0xFFFFFFFF>
+// <i> Defines SDA stuck-at-low timeout (in ic_clk cycles).
+// <i> Default: 10ms (Considered the input clock as 100MHz)
+#define RTE_I2C3_SDA_STUCK_LOW_TIMEOUT 1000000
+
+// <o> I2C3 FS Spike Length (ns) <1-50>
+// <i> Defines the FS spike suppression length for I2C3 (in nanoseconds).
+// <i> Used for Standard, Fast and Fast-mode Plus
+// <i> Default: 50
+#define RTE_I2C3_FS_SPIKE_LENGTH_NS 50
+
+// <o> I2C3 HS Spike Length (ns) <1-10>
+// <i> Defines the HS spike suppression length for I2C3 (in nanoseconds).
+// <i> Used for High-speed mode
+// <i> Default: 10
+#define RTE_I2C3_HS_SPIKE_LENGTH_NS 10
+
+// <o> I2C3 blocking mode enable
+//    <0=> DISABLE
+//    <1=> ENABLE
+// <i> Defines Blocking mode support for I2C3
+// <i> Default: DISABLE
+#define RTE_I2C3_BLOCKING_MODE_ENABLE 0
+
 // <o> I2C3 DMA ENABLE
 //    <0=> DISABLE
 //    <1=> ENABLE
@@ -9243,6 +9498,12 @@
 // <i> Defines I2C3 DMA Interrupt priority
 // <i> Default: 0
 #define RTE_I2C3_DMA_IRQ_PRI 0
+
+// <o> I2C3 DMA scratch buffer size (entries) <32-256:8>
+// <i> Per-instance 16-bit DMA scratch buffer; sized in DATA_CMD entries.
+// <i> Caps the per-chunk DMA transfer (max 256).
+// <i> Default: 256
+#define RTE_I2C3_DMA_SCRATCH_SIZE 256
 #endif
 
 #endif
@@ -9265,6 +9526,7 @@
 #define RTE_LPI2C0_BUS_SPEED    400000
 
 #endif
+#endif  // defined(RTSS_HE)
 // </e> LPI2C0(Low Power Inter-Integrated Circuit) [Driver_LPI2C0]
 
 // <e> LPI2C (Low Power Inter Integrated Circuit) [Driver_LPI2C1]
@@ -9288,6 +9550,36 @@
 // <i> Default: 0
 #define RTE_LPI2C1_RX_FIFO_THRESHOLD 0
 
+// <o> LPI2C1 SCL Stuck at Low Timeout <0x00000000-0xFFFFFFFF>
+// <i> Defines SCL stuck-at-low timeout (in ic_clk cycles).
+// <i> Default: 10ms (Considered the input clock as 160MHz)
+#define RTE_LPI2C1_SCL_STUCK_LOW_TIMEOUT 1600000
+
+// <o> LPI2C1 SDA Stuck at Low Timeout <0x00000000-0xFFFFFFFF>
+// <i> Defines SDA stuck-at-low timeout (in ic_clk cycles).
+// <i> Default: 10ms (Considered the input clock as 160MHz)
+#define RTE_LPI2C1_SDA_STUCK_LOW_TIMEOUT 1600000
+
+// <o> LPI2C1 FS Spike Length (ns) <1-50>
+// <i> Defines the FS spike suppression length for LPI2C1 (in nanoseconds).
+// <i> Used for Standard, Fast and Fast-mode Plus
+// <i> Default: 50
+#define RTE_LPI2C1_FS_SPIKE_LENGTH_NS 50
+
+// <o> LPI2C1 HS Spike Length (ns) <1-10>
+// <i> Defines the HS spike suppression length for LPI2C1 (in nanoseconds).
+// <i> Used for High-speed mode
+// <i> Default: 10
+#define RTE_LPI2C1_HS_SPIKE_LENGTH_NS 10
+
+// <o> LPI2C1 blocking mode enable
+//    <0=> DISABLE
+//    <1=> ENABLE
+// <i> Defines Blocking mode support for LPI2C1
+// <i> Default: DISABLE
+#define RTE_LPI2C1_BLOCKING_MODE_ENABLE 0
+
+#if defined(RTSS_HE)
 // <o> LPI2C1 DMA ENABLE
 //    <0=> DISABLE
 //    <1=> ENABLE
@@ -9300,11 +9592,17 @@
 // <i> Defines LPI2C1 DMA Interrupt priority
 // <i> Default: 0
 #define RTE_LPI2C1_DMA_IRQ_PRI 0
+
+// <o> LPI2C1 DMA scratch buffer size (entries) <32-256:8>
+// <i> Per-instance 16-bit DMA scratch buffer; sized in DATA_CMD entries.
+// <i> Caps the per-chunk DMA transfer (max 256).
+// <i> Default: 256
+#define RTE_LPI2C1_DMA_SCRATCH_SIZE 256
 #endif
+#endif  // defined(RTSS_HE)
 
 #endif
 // </e> LPI2C (Low Power Inter Integrated Circuit) [Driver_LPI2C1]
-#endif  // defined(RTSS_HE)
 // </h> I2C (Inter Integrated Circuit)
 
 // <h> RANGE_SENSOR (Range Sensor)
@@ -9329,6 +9627,7 @@
 // <i> Defines CH201 sensor's internal RTC calculation pulse in millisec
 // <i> Default: 100
 #define RTE_CH201_RTC_CAL_PULSE_MS 100
+
 // <o> CH201 LPTIMER channel for Timeout trigger
 // <i> Defines LPTIMER's channel number for CH201 Timeout trigger
 //     <0=>   LPTIMER_CHANNEL_0
@@ -10796,7 +11095,6 @@
 
 // </h> PDM (Pulse density modulation)
 
-#if defined(RTSS_HE)
 // <h> LPPDM(Low Power Pulse Density Modulation)
 // <e> LPPDM (Low Power Pulse density modulation) [Driver_LPPDM]
 // <i> Configuration settings for Driver_LPPDM in component ::Drivers:LPPDM
@@ -10826,8 +11124,8 @@
 //    <0=> DMA2
 //    <1=> DMA0
 // <i> Defines Select DMA0 for LPPDM. By default DMA2 will be considered
-// <i> Default: DMA2
-#define RTE_LPPDM_SELECT_DMA0      0
+// <i> Default: DMA0
+#define RTE_LPPDM_SELECT_DMA0      1
 
 // <o> PDM DMA IRQ priority <0-255>
 // <i> Defines PDM DMA Interrupt priority
@@ -10836,7 +11134,6 @@
 #endif
 #endif
 // </e> LPPDM (Low Power Pulse density modulation) [Driver_LPPDM]
-#endif  // defined(RTSS_HE)
 // </h> LPPDM (Low Power Pulse density modulation)
 
 // <h> CANFD (Controller Area Network - Fast Mode)
@@ -10886,6 +11183,7 @@
 //    <o> SDC BUS WIDTH SELECT
 //    <0=> BUS_WIDTH_1BIT
 //    <1=> BUS_WIDTH_4BIT
+//    <2=> BUS_WIDTH_8BIT
 // <i> Defines SDC0 size of bus width
 // <i> Default: BUS_WIDTH_4BIT
 #define RTE_SDC_BUS_WIDTH       1

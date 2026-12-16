@@ -132,8 +132,15 @@ static void camera_callback(uint32_t event) {
     }
 }
 
+// include this file to modify the ov5675_port_attr obj
+// this is a pixel format bug in DFP2.3.0.
+// PR has been raised to correct this bug in future version
+#include "vsi_comm_isp.h"
 int camera_init(void) 
 {
+    extern ISP_PORT_ATTR_S ov5675_port_attr;
+    ov5675_port_attr.pixelFormat = PIXEL_FORMAT_GRBG10;
+    
     isp_buffer_init();
     int ret = CAMERAdrv->Initialize(camera_callback);
     if (ret != ARM_DRIVER_OK) {
