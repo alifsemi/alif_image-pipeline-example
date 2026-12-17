@@ -1,10 +1,12 @@
-# Image Pipeline Project User Guide  
+# Image Pipeline Example Project User Guide  
 This project demonstrates the E8 image-processing pipeline, from camera capture to image processing, JPEG compression, display, and storage. The capture flow is similar to the viewfinder project, while this application emphasizes JPEG encoding and image storage.  
-The project is tested with the MT9M114 and OV5675 cameras for the following builds. Support can be extended to the HE core.   
+The project is tested with the MT9M114 and OV5675 cameras for the following builds. The current project supports the following CPU - app combinations.  
 > AppKit-E8 HP -- image_pipeline_mram  
 > DevKit-E8 HP -- image_pipeline_sd_fatfs (insert an SD card into the slot)  
 
-Both AppKit-E8 and DevKit-E8 boards have two mounting options: Selfie and standard. The port on the same side as the SoC is referred as the Standard port, and the one on the opposite side is referred as the Selfie port. Please refer to the following tables for viable mounting options:  
+Should the user decides to use a different combination, the project must be updated accordingly.  
+
+Both the AppKit-E8 and the DevKit-E8 boards have two mounting options: Selfie and Standard. The port on the same side as the SoC is referred as the Standard port, and the one on the opposite side is referred as the Selfie port. Please refer to the following tables for viable mounting options:  
 | OV5675    | Selfie | Std. |
 | --------- | ------ | ---- |
 | AppKit-E8 | ✅ | ✅ |
